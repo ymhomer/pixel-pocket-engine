@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pocket Worlds · Engine Example</title><link rel="stylesheet" href="lab.css"><style>main{max-width:650px}#fit{padding:0}#game{max-width:100%;height:auto}.gamebox{display:grid;gap:12px}.pad{justify-content:center}button{min-height:44px}</style></head><body><main>
+<header><div class="logo"><div class="mark">▧</div><div><div class="brand">POCKET WORLDS</div><div class="tag">INDEPENDENT ENGINE CONSUMER</div></div></div><span class="badge">ENGINE 0.2</span></header>
+<section class="intro"><div><h1>Explore two worlds.</h1><p class="sub">Same renderer, different scene data. Move and find treasure.</p></div></section><section class="panel gamebox"><div class="panel-head"><h2 id="world">VILLAGE</h2><button id="switch">SWITCH WORLD</button></div><div class="panel-body"><div class="canvas-shell"><div class="canvas-fit" id="fit"><canvas id="game" tabindex="0" aria-label="Pixel adventure game. Arrow keys move."></canvas></div></div><div class="pad"><button data-dir="-8,0" aria-label="Left">←</button><button data-dir="0,-8" aria-label="Up">↑</button><button data-dir="0,8" aria-label="Down">↓</button><button data-dir="8,0" aria-label="Right">→</button><button class="primary" id="interact">A</button></div><div class="status" id="status" role="status">Find the chest. Use arrows or buttons.</div></div></section>
+</main><script src="src/engine.js"></script><script src="examples/project.js"></script><script>
+"use strict";
+const engine=new PixelPocket.Engine(document.querySelector('#game'),PocketProject);
+const game=document.querySelector('#game'),status=document.querySelector('#status'),fit=()=>engine.fit(document.querySelector('#fit'),3);
+function move(x,y){const moved=engine.move('player',x,y);const p=engine.entity('player');engine.setCamera(p.x-80,p.y-72);status.textContent=moved?'Position '+p.x+', '+p.y:'Blocked';}
+function interact(){const p=engine.entity('player'),t=engine.entity('treasure');if(Math.abs(p.x-t.x)+Math.abs(p.y-t.y)<30){t.art='chest_open';status.textContent='Treasure found!'}else status.textContent='Get closer to the chest.'}
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>move(...b.dataset.dir.split(',').map(Number))));
+document.querySelector('#interact').addEventListener('click',interact);
+document.querySelector('#switch').addEventListener('click',()=>{engine.selectScene(engine.sceneId==='village'?'dungeon':'village');document.querySelector('#world').textContent=engine.sceneId.toUpperCase();status.textContent='New world loaded.'});
+game.addEventListener('keydown',e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]};if(d[e.key]){e.preventDefault();move(...d[e.key])}else if(e.key==='a')interact()});
+new ResizeObserver(fit).observe(document.querySelector('#fit'));fit();engine.start();
+</script></body></html>

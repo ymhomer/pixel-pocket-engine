@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixel Pocket Engine · Scene Lab</title><link rel="stylesheet" href="lab.css"></head>
+<body><main>
+<header><div class="logo"><div class="mark" aria-hidden="true">▧</div><div><div class="brand">PIXEL POCKET ENGINE</div><div class="tag">INDEXED GRAPHICS · DEVELOPER LAB</div></div></div><div class="toolbar header-tools"><span class="badge">0.2.0</span><button id="exportProject">EXPORT JSON</button><button id="importProject">IMPORT</button><input type="file" accept=".json,application/json" id="file" hidden></div></header>
+<section class="intro"><div><div class="eyebrow">GBC-INSPIRED · WEB-NATIVE</div><h1>Build with pixels,<br>not approximations.</h1><p class="sub">One renderer. Reusable assets. Independent layers. AI-editable scene data.</p></div><span class="badge" id="summary"></span></section>
+<div class="workspace">
+<section class="panel"><div class="panel-head"><h2>01 / Scene compositor</h2><div class="toolbar"><label for="scene">Scene</label><select id="scene"></select><button id="pause" aria-pressed="false">PAUSE</button></div></div>
+<div class="panel-body">
+<div class="toolbar"><button id="play" aria-pressed="true">PLAY</button><button id="paint" aria-pressed="false">PAINT TILE</button><button id="grid" aria-pressed="false">GRID</button><button id="png">PNG</button><button id="reset">RESET</button></div>
+<div class="canvas-shell"><div class="canvas-fit" id="fit"><canvas id="display" tabindex="0" aria-label="Pixel scene. Use arrow keys to walk in play mode, or tap to paint in tile mode."></canvas><div id="gridOverlay"></div></div><div class="info"><span>160×144 NATIVE · 8×8 TILE</span><span id="scale"></span></div></div>
+<div class="control"><div class="pad"><button data-dir="-8,0" aria-label="Move left">←</button><button data-dir="0,-8" aria-label="Move up">↑</button><button data-dir="0,8" aria-label="Move down">↓</button><button data-dir="8,0" aria-label="Move right">→</button></div><div class="toolbar"><button id="action" class="primary">INTERACT</button><button id="erase" aria-pressed="false">ERASE</button></div></div>
+<div class="toolbar" style="margin-top:10px"><label for="paintLayer">Paint layer</label><select id="paintLayer"></select><span class="label" id="selectedTile">TILE: GRASS</span></div>
+<div class="status" id="status" role="status">READY</div>
+</div></section>
+<section class="panel"><div class="panel-head"><h2>02 / Layer inspector</h2><button id="showAll">SHOW ALL</button></div><div class="panel-body"><p class="sub" style="margin:0 0 12px">Actual layer buffers, not screenshots. Toggle visibility or solo each layer.</p><div class="layers" id="layers"></div></div></section>
+</div>
+<div class="assets">
+<section class="panel"><div class="panel-head"><h2>03 / Complete asset atlas</h2><div class="toolbar"><select id="kind" aria-label="Asset kind"><option value="all">All assets</option><option value="tile">Tiles</option><option value="sprite">Sprites</option></select><input type="search" id="search" placeholder="Find asset" aria-label="Search assets" style="width:130px"></div></div><div class="panel-body"><div class="atlas" id="atlas"></div></div></section>
+<section class="panel"><div class="panel-head"><h2>04 / Pixel &amp; palette editor</h2><span class="badge" id="assetID"></span></div><div class="panel-body"><div class="toolbar"><span id="dimension" class="label"></span><select id="palette" aria-label="Asset palette"></select></div><div class="pixel-editor"><canvas id="editor" aria-label="Pixel editor. Choose a color and tap a pixel."></canvas></div>
+<div class="label">COLOR INDEX</div><div class="colors" id="colors"></div><div class="color-editor" id="colorEditor"></div><p class="sub">Edits change the shared asset, including every placement using it. Export JSON to save your project.</p></div></section>
+</div><footer>PIXEL POCKET ENGINE · 0.2.0 · Original graphics · GBC-inspired, not a hardware emulator. All rendering uses the same reusable engine.</footer></main>
+<script src="src/engine.js"></script><script src="examples/project.js"></script><script src="lab.js"></script>
+</body></html>

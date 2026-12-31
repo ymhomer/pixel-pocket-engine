@@ -1,0 +1,11 @@
+# Rules for generating new Pixel Pocket web games
+
+Use the provided **engine**, not improvised Canvas vector drawings, CSS geometry, emoji, gradients, or arbitrary decorative rectangles to emulate the game world. HTML remains appropriate for menus, forms, text and touch controls.
+
+1. Keep the world 160×144 logical pixels for the baseline and tile grid 8×8. Do not create antialiased artwork. Scale with integer CSS pixels and image-rendering: pixelated.
+2. First inspect examples/project.json and src/engine.js. Reuse the existing palette banks, tiles, sprites and animation names when they fit. New assets are explicit indexed strings, not per-frame draw commands. Background tile: 0–3 exactly 8×8. Sprite: '.' for transparent, 1–3 visible colors, width/height multiples of 8.
+3. Design the asset set before designing the map. Use a cohesive light/mid/shadow value hierarchy, shared outlines, consistent light direction and intentional clusters. Use silhouettes that read at native resolution. For a scene, limit the palette choices to a coordinated subset; no gradients, noise or random color use.
+4. Keep rendering separate from game logic. Define named layers in draw order. Suggested: terrain → paths/walls → objects → entities → foreground → screen-space HUD. Place entities using integer pixel coordinates. Collision rectangles should represent feet or body base, not the entire image. Do not alter core engine to implement individual game rules unless a real reusable capability is missing.
+5. Validate the project with PixelPocket.validate; run node --test test/engine.test.js. Use the Lab import function to inspect every layer and the complete atlas. Review at 1x and 2x, not only enlarged. Check visible seams, movement, camera clipping, overlap/occlusion, and narrow mobile layouts.
+6. Keep assets original. Do not source a copyrighted ROM, sprite sheet or music. Reference general era constraints rather than reproducing recognisable game levels or characters.
+7. Deliver game code + edited project JSON + original new assets. Do not overwrite the engine or starter data unnecessarily. Run node build.mjs to refresh the file:// bundle. State which checks ran and what remains untested.
